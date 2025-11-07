@@ -1,0 +1,94 @@
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(45deg, #ff69b4, #ffd700, #00bfff); /* Gradient tươi tắn: hồng, vàng, xanh */
+    font-family: Arial, sans-serif;
+    overflow: hidden; /* Ẩn overflow để pháo hoa không tràn */
+}
+
+#cake-container {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+#cake {
+    width: 300px; /* Kích thước bánh, responsive */
+    height: auto;
+    cursor: pointer;
+    transition: opacity 0.5s ease;
+}
+
+#cake-container p {
+    color: white;
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+#card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%; /* Responsive, tối đa 80% màn hình */
+    max-width: 500px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 5px solid #ffd700;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    z-index: 3;
+}
+
+#card.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.card-content h1 {
+    color: #ff69b4;
+    font-size: 2em;
+}
+
+.card-content p {
+    color: #333;
+    font-size: 1.2em;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Pháo hoa animation */
+.firework {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: explode 2s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        bottom: 0;
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.5);
+    }
+    100% {
+        bottom: 100vh;
+        opacity: 0;
+        transform: scale(0.5);
+    }
+}
